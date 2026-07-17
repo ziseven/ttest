@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>洄瀾・我的家 | 花蓮與0206地震故事</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Base Variables & Reset */
+        :root {
+            --primary-blue: #1d3557;
+            --ocean-cyan: #457b9d;
+            --mountain-green: #2a9d8f;
+            --earthquake-red: #e63946;
+            --dark-charcoal: #1d1e22;
+            --bg-light: #f8f9fa;
+            --text-dark: #2b2d42;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--ocean-cyan);
+            border-radius: 4px;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 8%;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', 'Noto Sans TC', serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--ocean-cyan);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--ocean-cyan);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero / Banner Section */
+        header {
+            background: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.65)), 
+                        url('https://images.unsplash.com/photo-1579975096649-e773152b04cb?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', 'Noto Sans TC', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.5);
+            animation: fadeInDown 1s ease;
+        }
+
+        header p {
+            font-size: 1.4rem;
+            font-weight: 300;
+            max-width: 800px;
+            line-height: 1.8;
+            text-shadow: 1px 2px 8px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        /* Sections general layout */
+        section {
+            padding: 100px 10% 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', 'Noto Sans TC', serif;
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Timeline / Education Section */
+        #growth .section-header h2::after { background-color: var(--ocean-cyan); }
+        
+        .timeline-container {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        /* Elegant Cards for Schools */
+        .school-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .school-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .school-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .school-img-wrapper {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .school-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .school-card:hover .school-img {
+            transform: scale(1.08);
+        }
+
+        .school-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary-blue);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .school-info {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .school-info h3 {
+            font-size: 1.4rem;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+        }
+
+        .school-meta {
+            font-size: 0.9rem;
+            color: var(--ocean-cyan);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .school-desc {
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* Nature Section (Landscape split) */
+        #nature {
+            background-color: #ffffff;
+        }
+        #nature .section-header h2::after { background-color: var(--mountain-green); }
+
+        .nature-block {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .nature-block:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .nature-img-side {
+            flex: 1.2;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            height: 400px;
+        }
+
+        .nature-img-side img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .nature-img-side:hover img {
+            transform: scale(1.04);
+        }
+
+        .nature-text-side {
+            flex: 1;
+        }
+
+        .nature-tag {
+            color: var(--mountain-green);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .nature-text-side h3 {
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', 'Noto Sans TC', serif;
+        }
+
+        .nature-text-side p {
+            font-size: 1.05rem;
+            color: #555;
+            line-height: 1.9;
+        }
+
+        /* Earthquake Section - Dynamic & Dramatic Dark Theme */
+        #earthquake {
+            background-color: var(--dark-charcoal);
+            color: #f8f9fa;
+            position: relative;
+            padding: 120px 10% 100px;
+        }
+
+        #earthquake .section-header h2 {
+            color: #ffffff;
+        }
+
+        #earthquake .section-header h2::after {
+            background-color: var(--earthquake-red);
+        }
+
+        #earthquake .section-header p {
+            color: #aaa;
+        }
+
+        .eq-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
+            align-items: stretch;
+            margin-top: 40px;
+        }
+
+        .eq-story {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .eq-story h3 {
+            font-size: 1.8rem;
+            color: #ffffff;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .eq-story h3 i {
+            color: var(--earthquake-red);
+        }
+
+        .eq-paragraph {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .eq-factsheet {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .eq-fact-card {
+            background: rgba(230, 57, 70, 0.1);
+            border-left: 5px solid var(--earthquake-red);
+            padding: 25px;
+            border-radius: 0 16px 16px 0;
+        }
+
+        .eq-fact-card h4 {
+            color: #ffffff;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .eq-fact-card p {
+            color: #ccc;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .eq-class-box {
+            grid-column: span 2;
+            background: linear-gradient(135deg, rgba(230, 57, 70, 0.15) 0%, rgba(29, 53, 87, 0.4) 100%);
+            border: 1px solid rgba(230, 57, 70, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 20px;
+        }
+
+        .eq-class-box h3 {
+            color: #ffffff;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .eq-class-box p {
+            color: #e0e0e0;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: #8892b0;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: var(--ocean-cyan);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        footer a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-5px) translateX(-50%);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            section {
+                padding: 80px 5% 60px;
+            }
+            .nature-block {
+                gap: 40px;
+            }
+            .eq-grid {
+                grid-template-columns: 1fr;
+            }
+            .eq-class-box {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1.2rem 5%;
+            }
+            .nav-links {
+                display: none; /* simple hidden links for ultra clean mobile aesthetic or could use burger, but since it's personal portfolio we prioritize layout */
+            }
+            header h1 {
+                font-size: 2.8rem;
+            }
+            header p {
+                font-size: 1.1rem;
+            }
+            .nature-block, .nature-block:nth-child(even) {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .nature-img-side {
+                height: 300px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部導覽列 -->
+    <nav>
+        <a href="#" class="logo">
+            <i class="fa-solid fa-mountain-sun"></i> 洄瀾記憶
+        </a>
+        <ul class="nav-links">
+            <li><a href="#growth">成長軌跡</a></li>
+            <li><a href="#nature">山海美景</a></li>
+            <li><a href="#earthquake">0206大地震</a></li>
+        </ul>
+    </nav>
+
+    <!-- 主視覺 Banner -->
+    <header id="home">
+        <h1>洄瀾・我的家</h1>
+        <p>一個在太平洋風中、中央山脈旁，與地震共生的成長故事</p>
+        <a href="#growth" class="scroll-down">
+            <i class="fa-solid fa-chevron-down"></i>
+        </a>
+    </header>
+
+    <!-- 區塊一：成長軌跡 -->
+    <section id="growth">
+        <div class="section-header">
+            <h2>點滴花蓮：我的成長軌跡</h2>
+            <p>在這片依山傍水的土地上，記錄著我從童年到青春的三所溫暖母校</p>
+        </div>
+
+        <div class="school-grid">
+            <!-- 國小：明禮國小 -->
+            <div class="school-card">
+                <div class="school-img-wrapper">
+                    <img class="school-img" src="https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?auto=format&fit=crop&w=800&q=80" alt="溪流河川意象">
+                    <span class="school-badge">童年起點</span>
+                </div>
+                <div class="school-info">
+                    <h3>明禮國小</h3>
+                    <div class="school-meta"><i class="fa-solid fa-water"></i> 溪畔旁的無憂時光</div>
+                    <p class="school-desc">
+                        我的母校明禮國小就靜靜坐落在清澈的「美崙溪」旁。童年最快樂的事，就是放學或課後與同學們相揪跑到美崙溪畔玩耍，看著水流波光粼粼、摸著清涼的河水，那是專屬於我們與自然最親近的無憂歲月。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 國中：花崗國中 -->
+            <div class="school-card">
+                <div class="school-img-wrapper">
+                    <img class="school-img" src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=80" alt="森林與樹木意象">
+                    <span class="school-badge">青春探索</span>
+                </div>
+                <div class="school-info">
+                    <h3>花崗國中</h3>
+                    <div class="school-meta"><i class="fa-solid fa-tree"></i> 奔跑在花崗山的身影</div>
+                    <p class="school-desc">
+                        國中時期來到了花崗國中。學校旁邊就是綠意盎然的「花崗山」，這裡是我們的天然運動場與冒險樂園。青春期無處發洩的精力，都揮灑在山上的跑步揮汗中，有時還會頑皮地跟著死黨們一起爬到大樹上、眺望遠方。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 高中：花蓮女中 -->
+            <div class="school-card">
+                <div class="school-img-wrapper">
+                    <img class="school-img" src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=800&q=80" alt="蔚藍海洋意象">
+                    <span class="school-badge">揚帆啟航</span>
+                </div>
+                <div class="school-info">
+                    <h3>花蓮女中</h3>
+                    <div class="school-meta"><i class="fa-solid fa-compass"></i> 四樓遠眺的湛藍海線</div>
+                    <p class="school-desc">
+                        進入花蓮女中，高中生活被抹上了一層夢幻的太平洋藍。課業壓力沉重時，最愛走到教學大樓的四樓，站在走廊上望向那一望無際、波瀾壯闊的湛藍太平洋。鹹鹹的海風與蔚藍的海線，溫柔地治癒了每一個青春的迷茫。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 區塊二：山海美景 -->
+    <section id="nature">
+        <div class="section-header">
+            <h2>大自然的恩賜：山與海</h2>
+            <p>造物主對花蓮特別眷顧，將最溫柔的藍與最深邃的綠都留給了這片土地</p>
+        </div>
+
+        <!-- 景點一：七星潭 -->
+        <div class="nature-block">
+            <div class="nature-img-side">
+                <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=80" alt="礫石與海洋">
+            </div>
+            <div class="nature-text-side">
+                <span class="nature-tag">Ocean & Beach</span>
+                <h3>湛藍的七星潭</h3>
+                <p>
+                    七星潭沒有細軟沙灘，只有一顆顆被潮汐摩娑圓潤的鵝卵石。漫步在岸邊，聽著海水沖刷礫石、退潮時那「唰啦、唰啦」清脆動人的自然合奏，是每個花蓮人與心靈對話的秘密基地。那抹海天一色、層次無比分明的太平洋藍，是一生抹不去的色彩。
+                </p>
+            </div>
+        </div>
+
+        <!-- 景點二：巍峨山林 -->
+        <div class="nature-block">
+            <div class="nature-img-side">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80" alt="巍峨翠綠山脈">
+            </div>
+            <div class="nature-text-side">
+                <span class="nature-tag">Mountain & Forest</span>
+                <h3>巍峨的翠綠山脈</h3>
+                <p>
+                    在花蓮，無論走到哪裡，一抬頭都能看到高聳入雲的中央山脈。層巒疊嶂的翠綠山頭常伴隨雲霧繚繞，給予我們一種巨大的安全感。太魯閣峽谷的鬼斧神工、清晨佐倉步道的清新芬芳，山林像是一位無言的慈父，長久且沉穩地守護著這片大地上的子民。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 區塊三：地震專題 -->
+    <section id="earthquake">
+        <div class="section-header">
+            <h2>大地動搖的那一夜：0206 大地震</h2>
+            <p>這是一場深深刻入生命的強震經歷，也是引導我走入地震學術課程的起點</p>
+        </div>
+
+        <div class="eq-grid">
+            <!-- 我的親身故事 -->
+            <div class="eq-story">
+                <div>
+                    <h3><i class="fa-solid fa-house-crack"></i> 深夜 23:50 —— 爬出瓦礫的夢魘</h3>
+                    <p class="eq-paragraph">
+                        那段時間，花蓮已經連續發生了多次的前震。對於從小與地震共生的花蓮人來說，我們早已習以為常，甚至震到有些麻痺。誰也沒預料到，2018 年 2 月 6 日深夜 23:50，真正的考驗正以芮氏規模 6.2、最大震度 7 級的暴烈姿態降臨。
+                    </p>
+                    <p class="eq-paragraph">
+                        當時我正準備上床睡覺，突然間天地開始劇烈搖晃！新家裡的電視和高聳的櫃體瞬間傾倒、砸落在地，完全阻斷了門口的去路。在四周一片黑暗、巨響與不斷的搖晃中，恐懼達到了頂點。為了逃命，我手腳並用，幾乎是「爬過倒塌的櫃子」才好不容易逃出房間。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 災情與集體記憶 -->
+            <div class="eq-factsheet">
+                <!-- 新家與老家的衝擊 -->
+                <div class="eq-fact-card">
+                    <h4><i class="fa-solid fa-triangle-exclamation"></i> 雙重家園的衝擊</h4>
+                    <p>
+                        地震過後，我們住在雲翠大樓附近的新家雖然保住，但<b>開窗便能赫然看見不遠處傾斜倒塌、令人觸目驚心的雲門翠堤大樓</b>，當晚我更是驚魂未定地跑去災區現場直擊。而我那位於同樣嚴重受創的<b>統帥大飯店附近的老家，地板更是完全被撕裂開來</b>，滿目瘡痍。
+                    </p>
+                </div>
+
+                <!-- 外頭流浪的夜 -->
+                <div class="eq-fact-card">
+                    <h4><i class="fa-solid fa-person-walking-arrow-right"></i> 無法回家的花蓮人</h4>
+                    <p>
+                        強烈餘震接連不斷，外面的馬路一條條裂開、面目全非。那一夜，全花蓮人都被震出了對房屋塌陷的恐懼，根本不敢進屋睡覺。全城的人都在街頭流浪、四處晃蕩、相互慰問，伴隨著救護車呼嘯聲，那是所有花蓮人徹夜難眠、相依為命的共同記憶。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 地震科學課程專題反思 -->
+            <div class="eq-class-box">
+                <h3><i class="fa-solid fa-graduation-cap"></i> 地震科學課程：重回學術視野的反思</h3>
+                <p>
+                    在這次的地震課程中，我們深入研究了造成 0206 花蓮大地震的元兇——<b>「米崙斷層」</b>（Milun Fault）。米崙斷層是一條左移滑移兼具逆衝性質的活動斷層，沿著美崙溪一路向南延伸，正巧貫穿了我們生活的精華區。親身經歷電視櫃塌、老家地板撕裂以及親眼目睹雲翠大樓的倒下，在在驗證了米崙斷層劇烈活動對地表所帶來的直接破壞。<br><br>
+                    這堂地震課不僅讓我理解了板塊擠壓與斷層錯動的力學原理，更讓我體會到，在花蓮這片得天獨厚卻又伴隨考驗的土地上，<b>「防震建築設計、精準斷層監測與全民防災意識」</b>，不是課本上的冷冰冰公式，而是花蓮人與這片美麗山海溫柔、堅韌共生的必修課題。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer>
+        <p>© 2026 洄瀾 memory. All Rights Reserved. Designed for Earth Science & Disaster Prevention Class.</p>
+        <p>託管於 <a href="https://pages.github.com/" target="_blank">GitHub Pages</a> | 由 <i class="fa-solid fa-heart" style="color: #e63946;"></i> 製作</p>
+    </footer>
+
+</body>
+</html>
